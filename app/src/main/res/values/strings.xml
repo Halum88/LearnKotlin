@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">LearnKotlin</string>
-    <string name="hello_world">Hello World!</string>
-    <string name="click_me">Click me!</string>
-    <string name="click_counter">Click: %1$d</string>
+    <string name="hint_input">Введите текст</string>
+    <string name="btn_show_text">Показать текст</string>
+    <string name="output_text">Вы ввели: %1$s</string>
 </resources>
