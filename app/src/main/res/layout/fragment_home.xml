@@ -29,7 +29,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="@string/btn_show_text" />
+        android:text="@string/btn_show_text"
+        android:textColor="@color/btn_show_text_fg"
+        app:backgroundTint="@color/btn_show_text_bg" />
 
     <TextView
         android:id="@+id/tvOutput"
