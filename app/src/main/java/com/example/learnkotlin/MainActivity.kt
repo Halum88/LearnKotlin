@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import com.example.learnkotlin.databinding.ActivityMainBinding
 
@@ -28,9 +29,31 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
-            supportFragmentManager.commit {
-                add(binding.main.id, HomeFragment())
+            openFragment(HomeFragment())
+        }
+
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    openFragment(HomeFragment())
+                    true
+                }
+                R.id.nav_profile -> {
+                    openFragment(ProfileFragment())
+                    true
+                }
+                R.id.nav_settings -> {
+                    openFragment(SettingsFragment())
+                    true
+                }
+                else -> false
             }
+        }
+    }
+
+    private fun openFragment(fragment: Fragment) {
+        supportFragmentManager.commit {
+            replace(binding.fragmentContainer.id, fragment)
         }
     }
 }
