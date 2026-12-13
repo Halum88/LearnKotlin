@@ -1,5 +1,6 @@
 package com.example.learnkotlin
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -15,10 +16,25 @@ class SettingsFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         _binding = FragmentSettingsBinding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val prefs = requireContext().getSharedPreferences(ProfileFragment.PREFS_NAME, Context.MODE_PRIVATE)
+        val isCompleted = prefs.getBoolean(ProfileFragment.KEY_QUIZ_COMPLETED, false)
+
+        if (isCompleted) {
+            val score = prefs.getInt(ProfileFragment.KEY_QUIZ_SCORE, 0)
+            val total = prefs.getInt(ProfileFragment.KEY_QUIZ_TOTAL, 0)
+            binding.tvQuizCompletedInfo.text = getString(R.string.quiz_result_format, score, total)
+        } else {
+            binding.tvQuizCompletedInfo.text = getString(R.string.quiz_completed_info)
+        }
     }
 
     override fun onDestroyView() {

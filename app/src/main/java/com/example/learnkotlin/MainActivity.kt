@@ -51,6 +51,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    fun selectTab(itemId: Int) {
+        binding.bottomNav.selectedItemId = itemId
+    }
+
     private fun openFragment(fragment: Fragment) {
         supportFragmentManager.commit {
             replace(binding.fragmentContainer.id, fragment)
