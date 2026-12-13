@@ -4,7 +4,7 @@
     <!-- Navigation -->
     <string name="nav_home">Главная</string>
     <string name="nav_profile">Тест</string>
-    <string name="nav_settings">Настройки</string>
+    <string name="nav_settings">Результат</string>
 
     <!-- HomeFragment -->
     <string name="title_home">Авторизация</string>
@@ -21,7 +21,7 @@
     <string name="toast_select_answer">Пожалуйста, выберите вариант ответа</string>
 
     <!-- SettingsFragment -->
-    <string name="title_settings">Экран настроек</string>
+    <string name="title_settings">Результаты</string>
     <string name="quiz_completed_info">Тест ещё не пройден.</string>
     <string name="quiz_result_format">Результат теста: %1$d из %2$d верны</string>
 </resources>

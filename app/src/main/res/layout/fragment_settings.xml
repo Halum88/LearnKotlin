@@ -12,7 +12,8 @@
         android:id="@+id/tvSettingsTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
         android:text="@string/title_settings"
         android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
@@ -20,7 +21,15 @@
         android:id="@+id/tvQuizCompletedInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
         android:text="@string/quiz_completed_info"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+    <Button
+        android:id="@+id/btnRestartQuiz"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Начать снова" />
 
 </LinearLayout>

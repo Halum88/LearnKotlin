@@ -18,7 +18,6 @@ class ProfileFragment : Fragment() {
     private lateinit var dbHelper: QuizDbHelper
     private var questions: List<Question> = emptyList()
     private var currentIndex = 0
-    private var score = 0
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,7 +33,9 @@ class ProfileFragment : Fragment() {
 
         dbHelper = QuizDbHelper(requireContext())
         questions = dbHelper.getAllQuestions()
+        QuizProgress.initQuestions(questions)
 
+        currentIndex = 0
         if (questions.isNotEmpty()) {
             displayQuestion(currentIndex)
         }
@@ -54,14 +55,14 @@ class ProfileFragment : Fragment() {
                 else -> -1
             }
 
-            if (selectedIndex == questions[currentIndex].correctAnswerIndex) {
-                score++
-            }
+            val currentQuestion = questions[currentIndex]
+            QuizProgress.recordAnswer(currentQuestion, selectedIndex)
 
             currentIndex++
             if (currentIndex < questions.size) {
                 displayQuestion(currentIndex)
             } else {
+                val score = QuizProgress.calculateScore()
                 val prefs = requireContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 prefs.edit {
                     putInt(KEY_QUIZ_SCORE, score)
@@ -83,6 +84,13 @@ class ProfileFragment : Fragment() {
         binding.rbOptionC.text = q.optionC
         binding.rbOptionD.text = q.optionD
         binding.rgOptions.clearCheck()
+
+        when (QuizProgress.getSelectedAnswer(q.id)) {
+            0 -> binding.rbOptionA.isChecked = true
+            1 -> binding.rbOptionB.isChecked = true
+            2 -> binding.rbOptionC.isChecked = true
+            3 -> binding.rbOptionD.isChecked = true
+        }
     }
 
     override fun onDestroyView() {

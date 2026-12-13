@@ -3,6 +3,7 @@ package com.example.learnkotlin
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -29,6 +30,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
+            QuizProgress.resetAll()
+            getSharedPreferences(ProfileFragment.PREFS_NAME, MODE_PRIVATE).edit {
+                remove(ProfileFragment.KEY_QUIZ_SCORE)
+                remove(ProfileFragment.KEY_QUIZ_TOTAL)
+                remove(ProfileFragment.KEY_QUIZ_COMPLETED)
+            }
             openFragment(HomeFragment())
         }
 
